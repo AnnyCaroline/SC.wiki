@@ -1,4 +1,4 @@
-# Projeto 1 - Concorrência com Lego Mindstorms EV3
+# Concorrência com Lego Mindstorms EV3
 
 Ao iniciar, o robô verifica e salva o valor inicial do sensor de luminosidade. Depois, começa a executar 3 loops:
 
