@@ -1,5 +1,10 @@
 # Concorrência com Lego Mindstorms EV3
 
+> Projeto desenvolvido no software [Lego Mindstorms EV3 Home Edition](https://www.lego.com/en-us/mindstorms/downloads/download-software). Vale citar que, além do programa, foi necessário baixar os blocos "Sound Sensor" e "Ultrasonic Sensor" através do [link](https://www.lego.com/en-us/mindstorms/downloads).
+
+| Repositório | [Vídeos](https://www.youtube.com/playlist?list=PL-Vy8N4zUqm7ku3F079IFO2XA9thoRVkX) |
+|-------------|:------:|
+
 Ao iniciar, o robô verifica e salva o valor inicial do sensor de luminosidade. Depois, começa a executar 3 loops:
 
 - O primeiro deles é responsável por verificar continuamente se o botão central foi pressionado ou não, e salvar esse estado em uma variável, a qual é utilizada como condição de parada para os outros 2 loops;
@@ -35,13 +40,3 @@ O robô possui 2 rodas, sensores de toque, som, luminosidade e infravermelho.
 <img src="https://github.com/AnnyCaroline/SC/blob/master/proj1/img/robo2.jpg" height="341">
 <img src="https://github.com/AnnyCaroline/SC/blob/master/proj1/img/visor.jpg" height="341">
 <img src="https://github.com/AnnyCaroline/SC/blob/master/proj1/img/robo1.jpg" height="341">
-
-## Vídeos
-- [playlist](https://www.youtube.com/playlist?list=PL-Vy8N4zUqm7ku3F079IFO2XA9thoRVkX)
-
-## Projeto desenvolvido no software [Lego Mindstorms EV3 Home Edition](https://www.lego.com/en-us/mindstorms/downloads/download-software)
-- [Repositório no GitHub](https://github.com/AnnyCaroline/SC/tree/master/proj1)  
-
-
-Vale citar que, além do programa, foi necessário baixar os blocos "Sound Sensor" e "Ultrasonic Sensor" através do [link](https://www.lego.com/en-us/mindstorms/downloads).
-
