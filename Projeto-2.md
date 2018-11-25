@@ -56,11 +56,11 @@ Duas soluções utilizandos semáforos *mutex* foram propostas. Em ambas os sem�
 
 A primeira utiliza um único semáforo mutex para envolver toda a rotina dos processos filhos, enquanto que a segunda utiliza dois semáforos, um para envolver a rotina de incremento da primeira variável, e o segundo para a rotina de decremento da segunda variável. Como esperado, a segunda solução, por permitir um maior grau de concorrência, possui um menor tempo de execução.
 
-|                   | consistente | média   | tempo 1  | tempo 2 | tempo 3 |
-|-------------------|-------------|---------|----------|---------|---------|
-| etapa 2           | não         | 16,890s | 16.464s  | 17.585s | 16.622s |
-| etapa 3 - 1 mutex | sim         | 49,817s | 49.824s  | 49.590s | 50.036s |
-| etapa 3 - 2 mutex | sim         | 19,456s | 19.561 s | 19.085s | 19.722s |
+|                    | consistente | média   | tempo 1  | tempo 2 | tempo 3 |
+|--------------------|-------------|---------|----------|---------|---------|
+| etapa 2            | não         | 16,890s | 16.464s  | 17.585s | 16.622s |
+| etapa 3 - 1 mutex  | sim         | 49,817s | 49.824s  | 49.590s | 50.036s |
+| etapa 3 - 2 mutexs | sim         | 19,456s | 19.561 s | 19.085s | 19.722s |
 
 ## Etapa 4 - Troca de mensagens
 
@@ -77,7 +77,12 @@ Nesta etapa a chamada *setpriority* foi utilizada para alterar a prioridade dos 
 
 O processo 0 foi mantido com a prioridade 0, enquanto os processos 1 e 2 receberam a prioridade mínima de 19.
 
-//Comparar os tempos envolvidos
+|                    | consistente | média   | tempo 1  | tempo 2 | tempo 3 |
+|--------------------|-------------|---------|----------|---------|---------|
+| etapa 2            | não         | 16,890s | 16.464s  | 17.585s | 16.622s |
+| etapa 3 - 1 mutex  | sim         | 49,817s | 49.824s  | 49.590s | 50.036s |
+| etapa 3 - 2 mutex  | sim         | 19,456s | 19.561 s | 19.085s | 19.722s |
+| etapa 5 - 2 mutexs | sim         | 19,546s | 20.277 s | 19.669s | 18.692s |
 
 ## Etapa 6 - Resolvendo o problema do starvation
 
