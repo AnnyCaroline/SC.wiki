@@ -71,10 +71,19 @@ Agora, cada processo filho, ao final de sua atividade, envia uma mensagem para o
 ### Links
 - https://gist.github.com/Mark-htmlgogogo/e024c36541646373581472348657304d
 
-## Etapa 5 - Produzindo starvation alterando a prioridade dos processos
+## Etapa 5 - Produzindo *starvation* alterando a prioridade dos processos
 
-Nesta etapa a chamada *setpriority* foi utilizada para alterar a prioridade dos processos filhos a fim de "forçar" umasituação de starvation. 
+Nesta etapa a chamada *setpriority* foi utilizada para alterar a prioridade dos processos filhos a fim de "forçar" uma situação de *starvation*. 
 
-//citar a prioridade usada por cada processo.
+O processo 0 foi mantido com a prioridade 0, enquanto os processos 1 e 2 receberam a prioridade mínima de 19.
 
 //Comparar os tempos envolvidos
+
+## Etapa 6 - Resolvendo o problema do starvation
+
+> Verifique que tipo de semáforo é provido no Linux (FIFO ou não). Os semáforos usado até o momento deveriam resolver este problema?
+
+Segundo a [documentação](http://pubs.opengroup.org/onlinepubs/007908799/xsh/sem_post.html) e uma pergunta do [StackOverflow](https://stackoverflow.com/questions/16163932/multiple-threads-can-wait-on-a-semaphore-at-same-time), se ```_POSIX_PRIORITY_SCHEDULING``` estiver definido, a tarefa a ser desbloqueada no semáforo será escolhida segundo as políticas de escalonamento do sistema. Para implementar um semáforo FIFO, portanto, seria necessário definir que a aplicação utilizará um escalonador `SCHED_FIFO`, por meio da função `sched_setscheduler` da biblioteca `sched.h` ([documentação](http://man7.org/linux/man-pages/man2/sched_setscheduler.2.html)). Entretanto, essa chamada exige permissões de super usuário ([stackoverflow](https://stackoverflow.com/questions/27694250/why-does-sched-setscheduler-require-root-priveledges)).
+
+A solução proposta neste trabalho é limitar o número de execuções de cada processo para um inteiro `EXEC`, por exemplo, igual a 3. Para isso, um contador para cada processo foi adicionado na memória compartilhada. Todos foram inicializados com o valor de `EXEC`, e a cada execução de um processo o contador correspondente é decrementado. Quando todos atingem o valor 0, são reiniciados, isto é, recebem novamente o valor `EXEC`. Essa solução é semelhante a proposta para o *starvation* do problema dos filósofos ([link](https://github.com/AnnyCaroline/SC/tree/master/lista2)).
+
