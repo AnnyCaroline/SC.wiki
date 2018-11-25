@@ -1,7 +1,10 @@
 # Exercitar manualmente as técnicas de programação e verificação de sistemas concorrentes
 
-## Enunciado
-- 
+> Todos os recurcursos utilizados para o trabalho (imagens, redes de petri etc) estão agrupados na pasta resources.
+
+| [Enunciado]() | [Repositório](https://github.com/AnnyCaroline/SC/tree/master/lista1) 
+|----|---------|
+
 
 ## PDFs
 
@@ -13,4 +16,3 @@
 - **ex4:** Aumento da concorrência no problema de Produtores e Consumidores
 - **ex5:** Inversão dos semáforos no problema de Produtores e Consumidores 
 
-> Todos os recurcursos utilizados para o trabalho (imagens, redes de petri etc) estão agrupados na pasta resources.
